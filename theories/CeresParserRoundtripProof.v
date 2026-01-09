@@ -465,7 +465,7 @@ Proof.
     eapply token_string_string_snoc. eauto.
 Qed.
 
-Lemma _fold_stack_sound_
+Lemma _fold_stack_sound_aux
     d
     (p : loc)
     (s0 : string)
@@ -503,7 +503,7 @@ Lemma _fold_stack_sound
     on_right (_fold_stack d p [] u)
       (fun i' : parser_state => parser_state_string i' (s0 ++ ")")).
 Proof.
-  intros [ts00 ts01 ? ?]; apply _fold_stack_sound_
+  intros [ts00 ts01 ? ?]; apply _fold_stack_sound_aux
     with (more := more) (ts00 := ts00) (ts01 := ts01) (ts02 := []); auto with ceres.
   rewrite app_nil_r; auto with ceres.
 Qed.
